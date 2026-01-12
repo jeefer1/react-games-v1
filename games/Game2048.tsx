@@ -97,34 +97,37 @@ export const Game2048: React.FC<GameComponentProps> = ({ onBack }) => {
   };
 
   return (
-    <div className="flex flex-col items-center gap-8 w-full animate-in fade-in zoom-in duration-300">
+    <div className="flex flex-col items-center gap-6 w-full animate-in fade-in zoom-in duration-300">
       
       {/* Header */}
       <div className="w-full flex items-center justify-between">
-        <button onClick={onBack} className="p-2 text-slate-400 hover:text-slate-700 hover:bg-white rounded-full transition-all">
+        <button 
+          onClick={onBack} 
+          className="p-2 text-slate-400 hover:text-slate-700 hover:bg-white dark:text-slate-500 dark:hover:text-slate-200 dark:hover:bg-slate-800 rounded-full transition-all"
+        >
           <ArrowLeft className="w-6 h-6" />
         </button>
-        <h1 className="text-4xl font-extrabold text-slate-700 tracking-tight absolute left-1/2 -translate-x-1/2 pointer-events-none">
+        <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 tracking-tight absolute left-1/2 -translate-x-1/2 pointer-events-none">
           2048
         </h1>
         <div className="w-10"></div>
       </div>
 
       {/* Score */}
-      <div className="bg-slate-700 px-10 py-4 rounded-2xl text-center shadow-lg transform transition-all hover:scale-105">
-        <span className="text-slate-300 text-xs font-bold uppercase tracking-widest block mb-1">Score</span>
-        <div className="text-4xl font-extrabold text-white">{score}</div>
+      <div className="bg-slate-700 dark:bg-slate-800 px-8 py-3 sm:px-10 sm:py-4 rounded-2xl text-center shadow-lg transform transition-all hover:scale-105 border border-slate-600 dark:border-slate-600">
+        <span className="text-slate-300 text-[10px] sm:text-xs font-bold uppercase tracking-widest block mb-1">Score</span>
+        <div className="text-3xl sm:text-4xl font-extrabold text-white">{score}</div>
       </div>
 
       {/* Message Overlay */}
       {gameOver && (
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 bg-white/95 backdrop-blur-sm p-8 rounded-3xl shadow-2xl text-center animate-in zoom-in duration-300 border border-slate-200">
-          <AlertCircle className="w-16 h-16 mx-auto text-slate-400 mb-4" />
-          <h2 className="text-3xl font-bold text-slate-800 mb-2">Game Over!</h2>
-          <p className="text-slate-500 mb-6 font-medium">No more moves possible.</p>
-          <div className="bg-slate-100 p-4 rounded-xl mb-6">
-            <div className="text-sm text-slate-500 uppercase font-bold tracking-wider">Final Score</div>
-            <div className="text-3xl font-bold text-slate-800">{score}</div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[90%] max-w-sm bg-white/95 dark:bg-slate-800/95 backdrop-blur-sm p-6 sm:p-8 rounded-3xl shadow-2xl text-center animate-in zoom-in duration-300 border border-slate-200 dark:border-slate-700">
+          <AlertCircle className="w-12 h-12 sm:w-16 sm:h-16 mx-auto text-slate-400 mb-4" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100 mb-2">Game Over!</h2>
+          <p className="text-slate-500 dark:text-slate-400 mb-6 font-medium">No more moves possible.</p>
+          <div className="bg-slate-100 dark:bg-slate-700 p-4 rounded-xl mb-6">
+            <div className="text-sm text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">Final Score</div>
+            <div className="text-3xl font-bold text-slate-800 dark:text-white">{score}</div>
           </div>
           <button onClick={resetGame} className="bg-indigo-600 text-white px-8 py-3 rounded-full font-bold hover:bg-indigo-700 transition-colors shadow-lg hover:shadow-indigo-500/30">
             Try Again
@@ -133,12 +136,12 @@ export const Game2048: React.FC<GameComponentProps> = ({ onBack }) => {
       )}
 
       {won && !hasContinued && (
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 bg-yellow-50/95 backdrop-blur-sm p-8 rounded-3xl shadow-2xl text-center animate-in zoom-in duration-300 border border-yellow-200">
-          <Trophy className="w-20 h-20 mx-auto text-yellow-500 mb-4 animate-bounce" />
-          <h2 className="text-4xl font-bold text-slate-800 mb-2">2048!</h2>
-          <p className="text-yellow-700 font-medium mb-8 text-lg">You reached the goal!</p>
-          <div className="flex gap-4 justify-center">
-            <button onClick={resetGame} className="bg-white text-slate-600 border-2 border-slate-200 px-6 py-3 rounded-full font-bold hover:bg-slate-50 transition-colors">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[90%] max-w-sm bg-yellow-50/95 dark:bg-slate-800/95 backdrop-blur-sm p-6 sm:p-8 rounded-3xl shadow-2xl text-center animate-in zoom-in duration-300 border border-yellow-200 dark:border-yellow-900/30">
+          <Trophy className="w-16 h-16 sm:w-20 sm:h-20 mx-auto text-yellow-500 mb-4 animate-bounce" />
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-800 dark:text-slate-100 mb-2">2048!</h2>
+          <p className="text-yellow-700 dark:text-yellow-500 font-medium mb-8 text-lg">You reached the goal!</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onClick={resetGame} className="bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 border-2 border-slate-200 dark:border-slate-600 px-6 py-3 rounded-full font-bold hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors">
               New Game
             </button>
             <button onClick={() => setHasContinued(true)} className="bg-yellow-500 text-white px-8 py-3 rounded-full font-bold hover:bg-yellow-600 transition-colors shadow-lg hover:shadow-yellow-500/30">
@@ -150,20 +153,20 @@ export const Game2048: React.FC<GameComponentProps> = ({ onBack }) => {
 
       {/* Board */}
       <div 
-        className="relative bg-slate-300 p-3 rounded-xl touch-none select-none shadow-inner"
+        className="relative bg-slate-300 dark:bg-slate-700 p-2 sm:p-3 rounded-xl touch-none select-none shadow-inner mx-auto w-full max-w-[340px] sm:max-w-[400px] transition-colors"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-4 gap-2 sm:gap-3">
           {board.map((row, r) => row.map((val, c) => (
              <div 
                key={`${r}-${c}`} 
-               className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-slate-200 relative"
+               className="aspect-square w-full rounded-lg bg-slate-200 dark:bg-slate-600 relative transition-colors"
              >
                 {/* Background placeholder is already handled by parent div color/grid, but we need empty cell bg */}
                 {val > 0 && (
                   <div className={`
-                    w-full h-full rounded-lg flex items-center justify-center font-bold text-2xl sm:text-3xl transition-all duration-200 animate-in zoom-in
+                    w-full h-full rounded-lg flex items-center justify-center font-bold text-2xl sm:text-4xl transition-all duration-200 animate-in zoom-in
                     ${getTileColor(val)}
                   `}>
                     {val}
@@ -174,12 +177,12 @@ export const Game2048: React.FC<GameComponentProps> = ({ onBack }) => {
         </div>
       </div>
 
-      <div className="text-slate-400 text-sm font-medium">
+      <div className="text-slate-400 dark:text-slate-500 text-xs sm:text-sm font-medium">
         Use arrow keys or swipe to move
       </div>
       
       {!gameOver && !won && (
-         <button onClick={resetGame} className="flex items-center gap-2 text-slate-400 hover:text-indigo-600 transition-colors font-semibold text-sm mt-2">
+         <button onClick={resetGame} className="flex items-center gap-2 text-slate-400 hover:text-indigo-600 dark:text-slate-500 dark:hover:text-indigo-400 transition-colors font-semibold text-sm mt-2">
             <RefreshCw className="w-4 h-4" /> Restart Game
          </button>
       )}

@@ -19,10 +19,10 @@ export const Square: React.FC<SquareProps> = ({ value, onClick, isWinningSquare,
         transition-all duration-200
         ${
           !value && !disabled
-            ? 'bg-white hover:bg-indigo-50 cursor-pointer shadow-sm hover:shadow'
-            : 'bg-white cursor-default'
+            ? 'bg-white hover:bg-indigo-50 dark:bg-slate-700 dark:hover:bg-slate-600 cursor-pointer shadow-sm hover:shadow dark:shadow-none'
+            : 'bg-white dark:bg-slate-700 cursor-default'
         }
-        ${isWinningSquare ? 'bg-green-100 ring-4 ring-inset ring-green-300' : ''}
+        ${isWinningSquare ? 'bg-green-100 dark:bg-green-900/30 ring-4 ring-inset ring-green-300 dark:ring-green-600' : ''}
       `}
       aria-label={value ? `Square filled with ${value}` : "Empty square"}
     >
@@ -34,13 +34,13 @@ export const Square: React.FC<SquareProps> = ({ value, onClick, isWinningSquare,
       >
         {value === 'X' && (
           <X 
-            className={`w-12 h-12 sm:w-16 sm:h-16 ${isWinningSquare ? 'text-green-600' : 'text-indigo-500'}`} 
+            className={`w-12 h-12 sm:w-16 sm:h-16 ${isWinningSquare ? 'text-green-600 dark:text-green-400' : 'text-indigo-500 dark:text-indigo-400'}`} 
             strokeWidth={2.5} 
           />
         )}
         {value === 'O' && (
           <Circle 
-            className={`w-10 h-10 sm:w-14 sm:h-14 ${isWinningSquare ? 'text-green-600' : 'text-rose-500'}`} 
+            className={`w-10 h-10 sm:w-14 sm:h-14 ${isWinningSquare ? 'text-green-600 dark:text-green-400' : 'text-rose-500 dark:text-rose-400'}`} 
             strokeWidth={3} 
           />
         )}

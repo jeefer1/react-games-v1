@@ -10,7 +10,7 @@ interface BoardProps {
 
 export const Board: React.FC<BoardProps> = ({ board, onSquareClick, winningLine }) => {
   return (
-    <div className="grid grid-cols-3 gap-3 bg-slate-300 p-3 rounded-2xl shadow-inner">
+    <div className="grid grid-cols-3 gap-3 bg-slate-300 dark:bg-slate-800 p-3 rounded-2xl shadow-inner">
       {board.map((value, index) => (
         <Square
           key={index}

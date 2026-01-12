@@ -145,51 +145,51 @@ export const DotsAndBoxes: React.FC<GameComponentProps> = ({ onBack }) => {
       
       {/* Header */}
       <div className="w-full flex items-center justify-between">
-        <button onClick={onBack} className="p-2 text-slate-400 hover:text-slate-700 hover:bg-white rounded-full transition-all">
+        <button onClick={onBack} className="p-2 text-slate-400 hover:text-slate-700 hover:bg-white dark:text-slate-500 dark:hover:text-slate-200 dark:hover:bg-slate-800 rounded-full transition-all">
           <ArrowLeft className="w-6 h-6" />
         </button>
-        <h1 className="text-3xl font-bold text-slate-800 tracking-tight absolute left-1/2 -translate-x-1/2 pointer-events-none">
+        <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 tracking-tight absolute left-1/2 -translate-x-1/2 pointer-events-none">
           Dots & Boxes
         </h1>
         <div className="w-10"></div>
       </div>
 
       {/* Mode Selector */}
-      <div className="bg-slate-200 p-1 rounded-xl flex w-full max-w-xs shadow-inner">
-        <button onClick={() => toggleMode('SINGLE')} className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-all ${gameMode === 'SINGLE' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+      <div className="bg-slate-200 dark:bg-slate-700 p-1 rounded-xl flex w-full max-w-xs shadow-inner transition-colors">
+        <button onClick={() => toggleMode('SINGLE')} className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-all ${gameMode === 'SINGLE' ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-400' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}`}>
           <User className="w-4 h-4" /> vs AI
         </button>
-        <button onClick={() => toggleMode('TWO_PLAYER')} className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-all ${gameMode === 'TWO_PLAYER' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+        <button onClick={() => toggleMode('TWO_PLAYER')} className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-all ${gameMode === 'TWO_PLAYER' ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-400' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}`}>
           <Users className="w-4 h-4" /> 2 Player
         </button>
       </div>
 
       {/* Score Board */}
       <div className="flex items-center gap-8 w-full max-w-xs justify-center">
-         <div className={`flex flex-col items-center p-3 rounded-xl min-w-[90px] transition-all border-2 ${currentPlayer === 'P1' && !winner ? 'bg-indigo-50 border-indigo-200 scale-105 shadow-md' : 'bg-white border-transparent'}`}>
-             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+         <div className={`flex flex-col items-center p-3 rounded-xl min-w-[90px] transition-all border-2 ${currentPlayer === 'P1' && !winner ? 'bg-indigo-50 border-indigo-200 scale-105 shadow-md dark:bg-indigo-900/30 dark:border-indigo-700' : 'bg-white border-transparent dark:bg-slate-800 dark:border-transparent'}`}>
+             <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">
                 {gameMode === 'SINGLE' ? (humanPlayerId === 'P1' ? 'You' : 'AI') : 'P1'}
              </span>
-             <span className="text-3xl font-bold text-indigo-600">{gameState.scores.P1}</span>
+             <span className="text-3xl font-bold text-indigo-600 dark:text-indigo-400">{gameState.scores.P1}</span>
          </div>
-         <div className={`flex flex-col items-center p-3 rounded-xl min-w-[90px] transition-all border-2 ${currentPlayer === 'P2' && !winner ? 'bg-rose-50 border-rose-200 scale-105 shadow-md' : 'bg-white border-transparent'}`}>
-             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+         <div className={`flex flex-col items-center p-3 rounded-xl min-w-[90px] transition-all border-2 ${currentPlayer === 'P2' && !winner ? 'bg-rose-50 border-rose-200 scale-105 shadow-md dark:bg-rose-900/30 dark:border-rose-700' : 'bg-white border-transparent dark:bg-slate-800 dark:border-transparent'}`}>
+             <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">
                 {gameMode === 'SINGLE' ? (humanPlayerId === 'P2' ? 'You' : 'AI') : 'P2'}
              </span>
-             <span className="text-3xl font-bold text-rose-500">{gameState.scores.P2}</span>
+             <span className="text-3xl font-bold text-rose-500 dark:text-rose-400">{gameState.scores.P2}</span>
          </div>
       </div>
 
       {/* Game Status Message */}
       {winner ? (
-          <div className="flex items-center gap-2 bg-white px-6 py-2 rounded-full shadow-lg animate-bounce">
-              <Trophy className={`w-5 h-5 ${winner === 'P1' ? 'text-indigo-600' : winner === 'P2' ? 'text-rose-500' : 'text-slate-500'}`} />
-              <span className="font-bold text-slate-800">
+          <div className="flex items-center gap-2 bg-white dark:bg-slate-800 px-6 py-2 rounded-full shadow-lg animate-bounce border border-slate-100 dark:border-slate-700">
+              <Trophy className={`w-5 h-5 ${winner === 'P1' ? 'text-indigo-600 dark:text-indigo-400' : winner === 'P2' ? 'text-rose-500 dark:text-rose-400' : 'text-slate-500'}`} />
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                   {winner === 'Draw' ? 'Game Draw!' : winner === 'P1' ? (gameMode === 'SINGLE' ? (humanPlayerId === 'P1' ? 'You Win!' : 'AI Wins!') : 'Player 1 Wins!') : (gameMode === 'SINGLE' ? (humanPlayerId === 'P2' ? 'You Win!' : 'AI Wins!') : 'Player 2 Wins!')}
               </span>
           </div>
       ) : (
-          <div className="h-10 flex items-center text-slate-500 font-medium">
+          <div className="h-10 flex items-center text-slate-500 dark:text-slate-400 font-medium">
               {isAiThinking ? (
                   <span className="flex items-center gap-2 animate-pulse"><Bot className="w-4 h-4" /> AI is thinking...</span>
               ) : (
@@ -202,7 +202,7 @@ export const DotsAndBoxes: React.FC<GameComponentProps> = ({ onBack }) => {
       )}
 
       {/* The Grid Board */}
-      <div className="relative bg-white p-6 rounded-2xl shadow-xl select-none" style={{ width: '320px', height: '320px' }}>
+      <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-xl select-none" style={{ width: '320px', height: '320px' }}>
          {/* Render Horizontal Lines */}
          {gameState.hLines.map((row, r) => row.map((taken, c) => (
              <div 
@@ -216,7 +216,7 @@ export const DotsAndBoxes: React.FC<GameComponentProps> = ({ onBack }) => {
                 }}
              >
                  {/* Visible Line */}
-                 <div className={`h-1.5 w-full rounded-full transition-all duration-300 ${taken ? 'opacity-100' : 'opacity-0 hover:opacity-30 bg-slate-300'} ${taken && gameState.hLines[r][c] ? 'bg-slate-800' : ''}`} />
+                 <div className={`h-1.5 w-full rounded-full transition-all duration-300 ${taken ? 'opacity-100' : 'opacity-0 hover:opacity-30 bg-slate-300 dark:bg-slate-600'} ${taken && gameState.hLines[r][c] ? 'bg-slate-800 dark:bg-slate-200' : ''}`} />
              </div>
          )))}
 
@@ -232,7 +232,7 @@ export const DotsAndBoxes: React.FC<GameComponentProps> = ({ onBack }) => {
                     height: SPACING,
                 }}
              >
-                 <div className={`w-1.5 h-full rounded-full transition-all duration-300 ${taken ? 'opacity-100' : 'opacity-0 hover:opacity-30 bg-slate-300'} ${taken && gameState.vLines[r][c] ? 'bg-slate-800' : ''}`} />
+                 <div className={`w-1.5 h-full rounded-full transition-all duration-300 ${taken ? 'opacity-100' : 'opacity-0 hover:opacity-30 bg-slate-300 dark:bg-slate-600'} ${taken && gameState.vLines[r][c] ? 'bg-slate-800 dark:bg-slate-200' : ''}`} />
              </div>
          )))}
 
@@ -249,7 +249,7 @@ export const DotsAndBoxes: React.FC<GameComponentProps> = ({ onBack }) => {
                 }}
              >
                  {owner && (
-                     <div className={`w-full h-full rounded-lg ${owner === 'P1' ? 'bg-indigo-100' : 'bg-rose-100'}`}></div>
+                     <div className={`w-full h-full rounded-lg ${owner === 'P1' ? 'bg-indigo-100 dark:bg-indigo-900/50' : 'bg-rose-100 dark:bg-rose-900/50'}`}></div>
                  )}
                  {owner && (
                     <span className={`absolute font-bold text-xl ${owner === 'P1' ? 'text-indigo-400' : 'text-rose-400'}`}>
@@ -264,7 +264,7 @@ export const DotsAndBoxes: React.FC<GameComponentProps> = ({ onBack }) => {
              Array(COLS + 1).fill(0).map((_, c) => (
                  <div 
                     key={`d-${r}-${c}`}
-                    className="absolute rounded-full bg-slate-800 z-20 shadow-sm"
+                    className="absolute rounded-full bg-slate-800 dark:bg-slate-200 z-20 shadow-sm"
                     style={{
                         width: DOT_SIZE,
                         height: DOT_SIZE,
@@ -283,7 +283,7 @@ export const DotsAndBoxes: React.FC<GameComponentProps> = ({ onBack }) => {
           group flex items-center gap-2 px-8 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 mt-4
           ${winner 
             ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-indigo-500/30 hover:scale-105' 
-            : 'bg-white text-slate-600 hover:bg-slate-50 hover:text-indigo-600 hover:shadow-xl'
+            : 'bg-white text-slate-600 hover:bg-slate-50 hover:text-indigo-600 hover:shadow-xl dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-indigo-400'
           }
         `}
       >

@@ -87,25 +87,25 @@ export const TicTacToe: React.FC<GameComponentProps> = ({ onBack }) => {
       <div className="w-full flex items-center justify-between">
         <button 
           onClick={onBack}
-          className="p-2 text-slate-400 hover:text-slate-700 hover:bg-white rounded-full transition-all"
+          className="p-2 text-slate-400 hover:text-slate-700 hover:bg-white dark:text-slate-500 dark:hover:text-slate-200 dark:hover:bg-slate-800 rounded-full transition-all"
           title="Back to Games"
         >
           <ArrowLeft className="w-6 h-6" />
         </button>
-        <h1 className="text-3xl font-bold text-slate-800 tracking-tight absolute left-1/2 -translate-x-1/2 pointer-events-none">
+        <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 tracking-tight absolute left-1/2 -translate-x-1/2 pointer-events-none">
           Tic Tac Toe
         </h1>
         <div className="w-10"></div> {/* Spacer for centering */}
       </div>
 
       {/* Mode Selector */}
-      <div className="bg-slate-200 p-1 rounded-xl flex w-full max-w-xs shadow-inner">
+      <div className="bg-slate-200 dark:bg-slate-700 p-1 rounded-xl flex w-full max-w-xs shadow-inner transition-colors">
         <button
           onClick={() => toggleMode('SINGLE')}
           className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
             gameMode === 'SINGLE' 
-              ? 'bg-white text-indigo-600 shadow-sm' 
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-400' 
+              : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
           <User className="w-4 h-4" />
@@ -115,8 +115,8 @@ export const TicTacToe: React.FC<GameComponentProps> = ({ onBack }) => {
           onClick={() => toggleMode('TWO_PLAYER')}
           className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
             gameMode === 'TWO_PLAYER' 
-              ? 'bg-white text-indigo-600 shadow-sm' 
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-400' 
+              : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -125,17 +125,17 @@ export const TicTacToe: React.FC<GameComponentProps> = ({ onBack }) => {
       </div>
 
       {/* Match Info */}
-      <div className="flex items-center gap-4 text-sm font-medium text-slate-500 bg-white/50 px-4 py-2 rounded-full border border-slate-200/60">
+      <div className="flex items-center gap-4 text-sm font-medium text-slate-500 dark:text-slate-400 bg-white/50 dark:bg-slate-800/50 px-4 py-2 rounded-full border border-slate-200/60 dark:border-slate-700/60">
         <div className="flex items-center gap-1.5">
           {gameMode === 'SINGLE' ? <User className="w-4 h-4" /> : <span className="font-bold">P1</span>}
-          <span className={humanPlayerSymbol === 'X' ? 'text-indigo-600 font-bold' : ''}>
+          <span className={humanPlayerSymbol === 'X' ? 'text-indigo-600 dark:text-indigo-400 font-bold' : ''}>
             {humanPlayerSymbol}
           </span>
         </div>
         <ArrowRightLeft className="w-3 h-3 opacity-30" />
         <div className="flex items-center gap-1.5">
           {gameMode === 'SINGLE' ? <Bot className="w-4 h-4" /> : <span className="font-bold">P2</span>}
-          <span className={humanPlayerSymbol === 'O' ? 'text-indigo-600 font-bold' : ''}>
+          <span className={humanPlayerSymbol === 'O' ? 'text-indigo-600 dark:text-indigo-400 font-bold' : ''}>
             {humanPlayerSymbol === 'X' ? 'O' : 'X'}
           </span>
         </div>
@@ -161,7 +161,7 @@ export const TicTacToe: React.FC<GameComponentProps> = ({ onBack }) => {
           group flex items-center gap-2 px-8 py-3 rounded-full font-semibold shadow-lg transition-all duration-300
           ${winnerResult 
             ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-indigo-500/30 hover:scale-105' 
-            : 'bg-white text-slate-600 hover:bg-slate-50 hover:text-indigo-600 hover:shadow-xl'
+            : 'bg-white text-slate-600 hover:bg-slate-50 hover:text-indigo-600 hover:shadow-xl dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-indigo-400'
           }
         `}
       >
@@ -169,7 +169,7 @@ export const TicTacToe: React.FC<GameComponentProps> = ({ onBack }) => {
         <span>{winnerResult ? 'Next Match' : 'Restart'}</span>
       </button>
 
-      <footer className="mt-4 text-slate-400 text-xs font-medium tracking-wide">
+      <footer className="mt-4 text-slate-400 dark:text-slate-600 text-xs font-medium tracking-wide">
         {gameMode === 'SINGLE' ? 'SINGLE PLAYER MODE' : 'TWO PLAYER MODE'}
       </footer>
     </div>
