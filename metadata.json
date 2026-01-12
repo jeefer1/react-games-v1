@@ -1,0 +1,5 @@
+{
+  "name": "Zen Classic Games",
+  "description": "A collection of minimalist classic games including Tic-Tac-Toe, Dots & Boxes, Connect Four, and 2048. Features smart AI, local multiplayer, and smooth modern design.",
+  "requestFramePermissions": []
+}
